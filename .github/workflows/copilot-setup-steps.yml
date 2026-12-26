@@ -3,12 +3,11 @@ name: Copilot Setup Steps
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   copilot-setup-steps:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v5
         with:
@@ -16,19 +15,10 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: "24"
+          node-version: 24
           package-manager-cache: false
 
-      - name: Install Railway CLI
-        run: |
-          npm install --global @railway/cli@5.91.2
-          railway --version
-
-      # Copilot automatically exposes Agents secrets as environment variables.
-      # Set RAILWAY_TOKEN to a Railway project token for the target environment.
-      # Deploy on request with railway up --service <service-name> --ci.
-
-      # Set RESEND_API_KEY as a GitHub Agents secret. GitHub injects
+      # Set RESEND_API_KEY as a Copilot environment secret. GitHub injects
       # it into the agent session, and the CLI reads it without a login.
       - name: Install Resend CLI
         run: npm install --global --ignore-scripts resend-cli@2.36.0
