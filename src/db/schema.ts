@@ -8,6 +8,14 @@ export const users = sqliteTable("users", {
     .$defaultFn(() => new Date()),
 });
 
+export const registrationCodes = sqliteTable("registration_codes", {
+  email: text("email").primaryKey(),
+  codeHash: text("code_hash").notNull(),
+  requestedAt: integer("requested_at", { mode: "timestamp_ms" }).notNull(),
+  expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+  attempts: integer("attempts").notNull().default(0),
+});
+
 export const events = sqliteTable(
   "events",
   {

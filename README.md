@@ -22,6 +22,11 @@ npm run db:migrate
 npm run dev
 ```
 
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and
+`RESEND_FROM_EMAIL` (an address on a verified Resend domain) to enable registration.
+Registration codes expire after 10 minutes. Users can request a new code after
+one minute; each code allows five incorrect attempts.
+
 | Command | What it does |
 | --- | --- |
 | `npm test` | Unit tests (Vitest) |

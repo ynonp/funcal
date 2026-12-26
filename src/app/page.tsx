@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import Link from "next/link";
 import { Suspense } from "react";
 import { getDb } from "@/db";
 import { listUpcomingEvents } from "@/db/events";
@@ -8,6 +9,7 @@ export default function Home() {
     <main className="mx-auto w-full max-w-2xl px-6 py-16">
       <h1 className="text-3xl font-semibold">FunCal</h1>
       <p className="mt-2 text-zinc-500">A shared calendar anyone can publish to.</p>
+      <Link href="/register" className="mt-4 inline-block underline">Register</Link>
       <Suspense fallback={<p className="mt-8">Loading events…</p>}>
         <UpcomingEvents />
       </Suspense>
